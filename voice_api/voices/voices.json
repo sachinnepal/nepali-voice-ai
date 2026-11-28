@@ -1,0 +1,41 @@
+[
+  {
+    "voice_id": "voice_f588f56aa0d2",
+    "name": "Local cloning verification",
+    "type": "custom",
+    "owner_key_id": "master",
+    "created_at": "2026-09-15T12:27:25.641984+00:00",
+    "consent": {
+      "attested": true,
+      "attestation": "I confirm this local test recording is authorized for voice-cloning verification.",
+      "version": "2026-09-voice-cloning-v1",
+      "recorded_at": "2026-09-15T12:27:25.642008+00:00"
+    }
+  },
+  {
+    "voice_id": "voice_8c0754df17a0",
+    "name": "TRY",
+    "type": "custom",
+    "owner_key_id": "key_7ce44a0e9bbe",
+    "created_at": "2026-09-27T06:28:42.659623+00:00",
+    "consent": {
+      "attested": true,
+      "attestation": "I confirm that I own this voice or have the speaker's written permission to create and use this voice clone.",
+      "version": "2026-09-voice-cloning-v1",
+      "recorded_at": "2026-09-27T06:28:42.659636+00:00"
+    }
+  },
+  {
+    "voice_id": "voice_737e63eb6361",
+    "name": "joshan",
+    "type": "custom",
+    "owner_key_id": "key_7ce44a0e9bbe",
+    "created_at": "2026-09-27T06:49:07.813459+00:00",
+    "consent": {
+      "attested": true,
+      "attestation": "I confirm that I own this voice or have the speaker's written permission to create and use this voice clone.",
+      "version": "2026-09-voice-cloning-v1",
+      "recorded_at": "2026-09-27T06:49:07.813470+00:00"
+    }
+  }
+]

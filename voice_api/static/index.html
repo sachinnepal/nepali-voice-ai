@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nepali Voice AI Platform — Text-to-Speech & Voice Cloning</title>
+    <link rel="stylesheet" href="/static/dashboard.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <a class="brand" href="/">
+        <div class="brand-icon-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+        </div>
+        <span>Nepali Voice AI</span>
+      </a>
+
+      <nav id="nav-menu" class="nav-tabs hidden">
+        <button class="nav-tab active" data-tab="tab-studio">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+          Voice Studio
+        </button>
+        <button class="nav-tab" data-tab="tab-clone">
+          <svg viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path><path d="M18 8l4 4-4 4"></path></svg>
+          Voice Cloning
+        </button>
+        <button class="nav-tab" data-tab="tab-support">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          AI Customer Support
+        </button>
+        <button class="nav-tab" data-tab="tab-account">
+          <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-2-2l2 2M3 11l19-9-9 19-2-8-8-2z"></path></svg>
+          API & Quota
+        </button>
+        <button class="nav-tab" data-tab="tab-billing">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          Upgrade & Pricing
+        </button>
+      </nav>
+
+      <div class="nav-user">
+        <a href="/docs" target="_blank" rel="noreferrer" class="nav-tab">API Docs</a>
+        <div id="user-profile" class="hidden flex-between gap-8">
+          <span id="user-badge" class="user-badge">Guest</span>
+          <button id="logout-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-container">
+      <div id="global-alert" class="alert alert-error hidden"></div>
+
+      <!-- Landing Page Section (shown by default) -->
+      <section id="landing-section">
+        <div class="hero-banner">
+          <div class="hero-pill">⚡ Powered by Neural Voice AI</div>
+          <h1>Create & Clone Spoken Nepali Audio</h1>
+          <p>Instant high-fidelity text-to-speech synthesis and consented voice cloning platform.</p>
+          <div style="margin-top: 24px;">
+            <img src="/static/images/hero_banner.png" alt="Nepali Voice Model Overview" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-card);" />
+          </div>
+          <div style="margin-top: 32px; text-align: center;">
+            <button id="try-now-btn" class="btn btn-primary btn-block" style="max-width: 280px; padding: 14px 24px; font-size: 16px;">Try Now →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authentication Section (shown after clicking Try Now) -->
+      <section id="auth-section" class="hidden">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to manage your voice models & API access</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" data-auth-mode="login">Sign In</button>
+            <button class="auth-tab-btn" data-auth-mode="register">Register</button>
+            <button class="auth-tab-btn" data-auth-mode="apikey">API Key</button>
+          </div>
+
+          <form id="auth-form">
+            <!-- Register Name field -->
+            <div id="field-name" class="form-group hidden">
+              <label for="auth-name">Full Name</label>
+              <input id="auth-name" class="form-control" type="text" placeholder="e.g. Aarav Sharma" />
+            </div>
+
+            <!-- Email field -->
+            <div id="field-email" class="form-group">
+              <label for="auth-email">Email Address</label>
+              <input id="auth-email" class="form-control" type="email" placeholder="name@example.com" />
+            </div>
+
+            <!-- Password field -->
+            <div id="field-password" class="form-group">
+              <label for="auth-password">Password</label>
+              <input id="auth-password" class="form-control" type="password" placeholder="••••••••" />
+            </div>
+
+            <!-- API Key field -->
+            <div id="field-apikey" class="form-group hidden">
+              <label for="auth-key-input">Developer / Master API Key</label>
+              <input id="auth-key-input" class="form-control" type="password" placeholder="Paste X-API-Key" />
+            </div>
+
+            <!-- Google Login Button -->
+            <div id="field-google" class="form-group" style="margin-top: 16px;">
+              <button id="google-login-btn" class="btn btn-secondary btn-block" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#EA4335" d="M22.56 12.25c0-1.2-.1-2.36-.27-3.5h-3.17c.05 1.12.17 2.16.36 3.1h3.01zm-2.97-3.86c-.34-1.79-.89-3.32-1.75-4.38H14v4.25h1.8c.43 1.08 1.02 1.98 1.75 2.66h3.02v-2.94h-3.37zM7.25 12.25c0 1.71.58 3.22 1.51 4.22H4v3.5h5.26c1.01-.5 1.76-1.44 2.22-2.66H11v-4.25H8.26c-.43 1.08-1.02 1.98-1.75 2.66H4v-3.5h3.25c-.36-1.1-1.06-2.1-1.75-2.96zM12 4.25c-4.14 0-7.5 3.36-7.5 7.5s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5-3.36-7.5-7.5-7.5zm0 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"></path></svg>
+                Continue with Google
+              </button>
+            </div>
+
+            <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-block" style="margin-top: 12px;">Sign In</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard Area -->
+      <section id="dashboard-section" class="hidden">
+        <!-- Stats Bar -->
+        <div id="stats-bar" class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Active Key / User</div>
+            <div id="stat-name" class="stat-value">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Requests</div>
+            <div id="stat-requests" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Characters Used</div>
+            <div id="stat-chars" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Quota Remaining</div>
+            <div id="stat-remaining" class="stat-value">Unlimited</div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Voice Studio -->
+        <section id="tab-studio" class="tab-content active">
+          <div class="section-header">
+            <h2 class="section-title">Voice Studio</h2>
+            <p class="section-desc">Select a voice model and synthesize natural spoken Nepali audio.</p>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="card" style="margin-bottom: 24px;">
+                <div class="flex-between" style="margin-bottom: 20px;">
+                  <h3 style="font-size: 16px; font-weight: 700;">1. Select Voice Model</h3>
+                  <button id="refresh-voices-btn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Refresh</button>
+                </div>
+                <div id="voice-grid" class="grid-cards">
+                  <!-- Voice cards rendered here -->
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 18px;">2. Nepali Text Input</h>
+                <form id="tts-form">
+                  <div class="form-group">
+                    <label for="tts-text">Nepali Text Prompt</label>
+                    <textarea id="tts-text" class="form-control" rows="4" maxlength="5000" required placeholder="नमस्ते, नेपाली भ्वाइस प्लेटफर्ममा स्वागत छ।">नमस्ते, नेपाली भ्वाइस प्लेटफर्ममा स्वागत छ।</textarea>
+                  </div>
+                  <div class="flex-between" style="margin-top: 14px;">
+                    <span style="font-size: 12px; color: var(--text-muted);" id="char-count-label">0 / 5000 chars</span>
+                    <button type="submit" class="btn btn-primary">Generate Speech</button>
+                  </div>
+                </form>
+
+                <div id="audio-result" class="audio-player-box hidden">
+                  <audio id="audio-player" controls></audio>
+                  <a id="audio-download" class="btn btn-secondary" download="nepali_speech.wav">Download WAV</a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card" style="margin-bottom: 24px;">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Quick Synthesis Tips</h3>
+                <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; padding-left: 18px;">
+                  <li>Write natural Devanagari script for crisp pronunciation accuracy.</li>
+                  <li>Use punctuation (। , ?) for expressive pauses and voice cadence.</li>
+                  <li>Select platform preset voices or your custom voice clones from the grid.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Neural Engine</h3>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">High-fidelity multi-speaker neural voice synthesis engine tuned specifically for natural Nepali pronunciations and speech cadence.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Voice Cloning -->
+        <section id="tab-clone" class="tab-content">
+          <div class="section-header">
+            <h2 class="section-title">Voice Cloning Studio</h2>
+            <p class="section-desc">Create a private custom voice clone from a clean 1-120 second WAV audio recording.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <form id="clone-form">
+                <div class="form-group">
+                  <label for="clone-name">Voice Name</label>
+                  <input id="clone-name" class="form-control" type="text" maxlength="80" required placeholder="e.g. Maya Narrator" />
+                </div>
+
+                <div class="form-group">
+                  <label for="clone-file">Reference WAV Audio (1-120 seconds, max 20MB)</label>
+                  <input id="clone-file" class="form-control" type="file" accept="audio/wav,.wav" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="consent-text">Consent Attestation Record</label>
+                  <textarea id="consent-text" class="form-control" minlength="10" maxlength="1000" required>I confirm that I own this voice or have the speaker's written permission to create and use this voice clone.</textarea>
+                </div>
+
+                <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px;">
+                  <input id="consent-checkbox" type="checkbox" required />
+                  <label for="consent-checkbox" style="font-weight: 500; font-size: 13px;">I attest that explicit permission was granted for voice cloning.</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">Create Voice Clone</button>
+              </form>
+            </div>
+
+            <div>
+              <div class="card">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Audio Guidelines</h3>
+                <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; padding-left: 18px;">
+                  <li>Upload clear WAV recordings free of background noise.</li>
+                  <li>Audio duration should ideally be 10 to 30 seconds for optimal quality.</li>
+                  <li>Cloned voices are stored securely and privately for your account only.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AI Customer Support -->
+        <section id="tab-support" class="tab-content">
+          <div class="section-header">
+            <h2 class="section-title">AI Customer Agent</h2>
+            <p class="section-desc">Interactive spoken customer support powered by Gemini AI and Nepali TTS.</p>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                  <div class="chat-bubble assistant">
+                    <strong style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 4px;">Nepali Support Agent</strong>
+                    नमस्ते! म तपाईंको नेपाली ग्राहक सेवा सहायक हुँ। म तपाईंलाई कसरी सहयोग गर्न सक्छु?
+                  </div>
+                </div>
+
+                <div class="chat-input-area">
+                  <form id="chat-form">
+                    <div style="display: flex; gap: 10px;">
+                      <input id="chat-input" class="form-control" type="text" placeholder="तपाईंको प्रश्न टाइप गर्नुहोस्..." required />
+                      <button type="submit" class="btn btn-primary">Send & Speak</button>
+                    </div>
+                  </form>
+
+                  <div class="chat-chips">
+                    <span class="chip" data-text="नमस्ते, अर्डर कहिले आउँछ?">📦 Order Status</span>
+                    <span class="chip" data-text="खाता लगइनमा समस्या भयो।">🔑 Login Issue</span>
+                    <span class="chip" data-text="सेवा र मूल्य विवरण दिनुहोस्।">💡 Services & Pricing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 18px;">Agent Settings</h3>
+                <div class="form-group">
+                  <label for="chat-voice-select">Agent Voice Model</label>
+                  <select id="chat-voice-select" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="chat-gemini-key">Gemini API Key (Optional)</label>
+                  <input id="chat-gemini-key" class="form-control" type="password" placeholder="AIZA... (Uses server .env if blank)" />
+                </div>
+                <button id="clear-chat-btn" class="btn btn-secondary btn-block" type="button" style="margin-top: 8px;">Clear Chat History</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: API & Quota -->
+        <section id="tab-account" class="tab-content">
+          <div class="section-header">
+            <h2 class="section-title">API Keys & Quota</h2>
+            <p class="section-desc">Manage your access key and review platform usage statistics.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Your Active API Key</h3>
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Use this key in <code>X-API-Key</code> request headers for backend integration.</p>
+              
+              <div class="form-group">
+                <div style="display: flex; gap: 10px;">
+                  <input id="active-key-display" class="form-control" type="text" readonly value="" />
+                  <button id="copy-key-btn" class="btn btn-secondary">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Key Manager -->
+            <div id="admin-key-panel" class="card hidden">
+              <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Admin API Key Manager</h3>
+              <form id="admin-key-form" style="margin-bottom: 20px;">
+                <div class="form-group">
+                  <label for="admin-key-name">Customer / App Name</label>
+                  <input id="admin-key-name" class="form-control" type="text" placeholder="Acme Inc." required />
+                </div>
+                <div class="form-group">
+                  <label for="admin-key-quota">Character Quota</label>
+                  <input id="admin-key-quota" class="form-control" type="number" min="1000" value="100000" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Issue Customer Key</button>
+              </form>
+
+              <div id="created-key-box" class="alert alert-success hidden" style="word-break: break-all;"></div>
+              
+              <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 12px;">Issued Customer Keys</h4>
+              <div id="admin-key-list" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Customer key items -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Upgrade & Pricing -->
+        <section id="tab-billing" class="tab-content">
+          <div class="section-header">
+            <h2 class="section-title">Upgrade Package & Buy Quota</h2>
+            <p class="section-desc">Choose a plan tier or purchase extra character top-up packs for your account.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Starter Plan Card -->
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <span class="badge badge-preset" style="margin-bottom: 12px; display: inline-block;">Free Tier</span>
+                <h3>Starter</h3>
+                <div class="pricing-price">$0</div>
+                <ul class="pricing-features">
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 500 Characters</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 30 req/min Rate Limit</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Preset & Custom Cloning</li>
+                </ul>
+              </div>
+              <button class="btn btn-secondary btn-block upgrade-plan-btn" data-plan="starter">Current Plan</button>
+            </div>
+
+            <!-- Pro Plan Card -->
+            <div class="pricing-card popular">
+              <div class="pricing-header">
+                <span class="badge badge-custom" style="margin-bottom: 12px; display: inline-block;">Popular</span>
+                <h3>Pro Studio</h3>
+                <div class="pricing-price">$19 <span style="font-size: 16px; font-weight: 500; color: var(--text-muted);">/ mo</span></div>
+                <ul class="pricing-features">
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 500,000 Characters</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 60 req/min Rate Limit</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority GPU Synthesis</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary btn-block upgrade-plan-btn" data-plan="pro">Upgrade to Pro</button>
+            </div>
+
+            <!-- Business Plan Card -->
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <span class="badge badge-preset" style="margin-bottom: 12px; display: inline-block;">Enterprise</span>
+                <h3>Enterprise</h3>
+                <div class="pricing-price">$49 <span style="font-size: 16px; font-weight: 500; color: var(--text-muted);">/ mo</span></div>
+                <ul class="pricing-features">
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 2,500,000 Characters</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> 300 req/min Rate Limit</li>
+                  <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom Voice Fine-tuning</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary btn-block upgrade-plan-btn" data-plan="business">Upgrade to Enterprise</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Need extra characters right now?</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Top-up packs instantly add characters to your active account without changing your subscription tier.</p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <button class="btn btn-secondary buy-topup-btn" data-chars="100000">+100,000 Characters ($5)</button>
+              <button class="btn btn-secondary buy-topup-btn" data-chars="500000">+500,000 Characters ($20)</button>
+            </div>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+  </body>
+</html>

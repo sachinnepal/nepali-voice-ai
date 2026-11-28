@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nepali Voice AI Platform — Text-to-Speech & Voice Cloning</title>
+    <link rel="stylesheet" href="/static/dashboard.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar (minimal for landing) -->
+    <header class="navbar">
+      <a class="brand" href="/">
+        <div class="brand-icon-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+        </div>
+        <span>Nepali Voice AI</span>
+      </a>
+      
+      <div class="nav-user">
+        <a href="/docs" target="_blank" rel="noreferrer" class="nav-tab">API Docs</a>
+      </div>
+    </header>
+
+    <main class="app-container">
+      <div id="global-alert" class="alert alert-error hidden"></div>
+
+      <!-- Landing Page Section -->
+      <section id="landing-section">
+        <div class="hero-banner">
+          <div class="hero-pill">⚡ Powered by Neural Voice AI</div>
+          <h1>Create & Clone Spoken Nepali Audio</h1>
+          <p>Instant high-fidelity text-to-speech synthesis and consented voice cloning platform.</p>
+          <div style="margin-top: 24px;">
+            <img src="/static/images/hero_banner.png" alt="Nepali Voice Model Overview" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-card);" />
+          </div>
+          <div style="margin-top: 32px; text-align: center;">
+            <button id="try-now-btn" class="btn btn-primary btn-block" style="max-width: 280px; padding: 14px 24px; font-size: 16px;">Try Now →</button>
+          </div>
+        </div>
+        
+        <!-- Features Section -->
+        <section style="margin-top: 48px; padding: 0 24px;">
+          <div style="max-width: 960px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 24px;">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px;">
+              <div class="card">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">Text-to-Speech</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Convert Nepali text to natural-sounding speech with multiple voice options.</p>
+              </div>
+              <div class="card">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">Voice Cloning</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Create personalized voice clones from audio samples with consent verification.</p>
+              </div>
+              <div class="card">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">AI Support</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Interactive customer support powered by Gemini AI with voice responses.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- How It Works Section -->
+        <section style="margin-top: 48px; padding: 0 24px; background: #f8fafc; border-radius: 16px;">
+          <div style="max-width: 960px; margin: 0 auto; text-align: center; padding: 40px 24px;">
+            <h2 style="font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 24px;">How It Works</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #f0f9ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                  <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 6l-8 6-8-6v10l8 6 8-6z"></path></svg>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">1. Sign Up</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Create your account and get an API key instantly.</p>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #f0f9ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                  <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 4v4l8 5H4l8-5V4z"></path></svg>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">2. Generate Speech</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Use your API key to convert text to speech or clone voices.</p>
+              </div>
+              <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #f0f9ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                  <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 4h16v12H4zM6 6h12v8H6z"></path></svg>
+                </div>
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">3. Scale & Grow</h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">Upgrade plans as your needs grow with flexible character quotas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      // Handle Try Now button
+      document.getElementById('try-now-btn').addEventListener('click', function() {
+        // Redirect to auth section by showing it and hiding landing
+        document.getElementById('landing-section').style.display = 'none';
+        document.getElementById('auth-section').style.display = 'block';
+        // Update URL to show we're in auth mode
+        window.history.pushState({}, '', '/auth');
+      });
+      
+      // Handle direct navigation to /auth
+      if (window.location.pathname === '/auth' || window.location.hash === '#auth') {
+        document.getElementById('landing-section').style.display = 'none';
+        document.getElementById('auth-section').style.display = 'block';
+      }
+    </script>
+  </body>
+</html>

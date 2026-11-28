@@ -1,0 +1,38 @@
+# Environments & Cache
+venv/
+.cache/
+__pycache__/
+*.pyc
+.env
+
+# Generated & Temporary Audio Files
+*.wav
+chat_history.json
+voice_api/outputs/*.wav
+voice_api/data/api_keys.json
+
+# Checkpoint (Large File - 2GB+)
+t3_nepali_epoch_20.pt
+
+# Editor & Agent Metadata
+.kilo/
+.kilocode/
+.agents/
+.codex/
+.vscode/
+.idea/
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Secrets and credentials
+.env*
+!.env.example
+*credentials*.json
+*api_keys*.json
+
+# Python cache
+.pytest_cache/
+.mypy_cache/

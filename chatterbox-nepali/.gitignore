@@ -1,0 +1,118 @@
+# =====================================
+# PYTHON ENVIRONMENT
+# =====================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =====================================
+# ENVIRONMENT VARIABLES & SECRETS
+# =====================================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# API keys and credentials
+**/api_keys.json
+**/*credentials*.json
+**/secrets.json
+**/service-account*.json
+
+# =====================================
+# MODEL CHECKPOINTS
+# =====================================
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.keras
+*.onnx
+*.pb
+*.bin
+
+# =====================================
+# AUDIO FILES
+# =====================================
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+
+# Keep selected demo audio if needed
+# !samples/demo.wav
+
+# =====================================
+# GENERATED FILES
+# =====================================
+runs/
+outputs/
+voice_api/outputs/
+logs/
+*.log
+*.tmp
+*.temp
+
+# =====================================
+# CHAT HISTORY & USER DATA
+# =====================================
+chat_history.json
+**/chat_history.json
+*.db
+*.sqlite
+*.sqlite3
+
+# =====================================
+# PYTHON DEVELOPMENT
+# =====================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =====================================
+# JUPYTER
+# =====================================
+.ipynb_checkpoints/
+
+# =====================================
+# EDITORS & IDE
+# =====================================
+.vscode/
+.idea/
+.kilo/
+.kilocode/
+.agents/
+.codex/
+*.swp
+*.swo
+
+# =====================================
+# OPERATING SYSTEM
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# BUILD & DISTRIBUTION
+# =====================================
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# =====================================
+# TEMPORARY FILES
+# =====================================
+*.bak
+*.old
+*.orig
